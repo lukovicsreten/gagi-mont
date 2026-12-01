@@ -986,10 +986,10 @@ a.about-item:hover .about-more .ico { transform: translateX(4px); }
 
 /* ----------------------------- Plise zavese ------------------------------ */
 
-/* Kartica preko cele sirine — popunjava poslednji red mreze usluga i
-   najavljuje novi proizvod. */
+/* Dve kartice za nove proizvode, po pola reda — zajedno popunjavaju
+   poslednji red mreze usluga od 4 kolone. */
 .service-card--novo {
-  grid-column: span 4;
+  grid-column: span 2;
   display: flex; align-items: center; gap: 22px;
   background: var(--ink); color: rgba(255, 255, 255, .78);
   border-color: transparent;
