@@ -984,12 +984,91 @@ a.about-item:hover .about-more .ico { transform: translateX(4px); }
 .faq-a p { margin: 0; }
 .faq-note { max-width: 780px; margin: 26px auto 0; text-align: center; color: var(--muted); font-size: .92rem; }
 
+/* ----------------------------- Plise zavese ------------------------------ */
+
+/* Kartica preko cele sirine — popunjava poslednji red mreze usluga i
+   najavljuje novi proizvod. */
+.service-card--novo {
+  grid-column: span 4;
+  display: flex; align-items: center; gap: 22px;
+  background: var(--ink); color: rgba(255, 255, 255, .78);
+  border-color: transparent;
+}
+.service-card--novo:hover { border-color: var(--accent); }
+.service-card--novo .ico-lg { color: var(--accent-2); }
+.service-card--novo h3 { color: #fff; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.service-card--novo p { margin: 0; }
+.novo-znak {
+  font-family: var(--font-head); font-weight: 700;
+  font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+  color: #fff; background: var(--accent);
+  padding: 4px 10px; border-radius: 999px;
+}
+
+.plise-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  margin-bottom: clamp(30px, 4vw, 46px);
+}
+.plise-grid img {
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+}
+
+.plise-uzorci {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+  max-width: 760px; margin-bottom: clamp(30px, 4vw, 46px);
+}
+.plise-uzorci img {
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;
+  border-radius: var(--radius); background: #000;
+}
+
+.plise-cena {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(20px, 3vw, 36px); align-items: start;
+}
+.plise-poster {
+  width: 100%; height: auto; display: block;
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+}
+
+/* Cenovnik */
+.cenovnik {
+  background: var(--paper); border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 3vw, 34px);
+  max-width: 760px;
+}
+.cenovnik h3 { font-size: 1.22rem; margin-bottom: 18px; }
+.cenovnik dl { margin: 0; }
+.cena-red {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 18px; flex-wrap: wrap;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.cena-red dt { font-family: var(--font-head); font-weight: 650; color: var(--ink); }
+.cena-red dt span { display: block; font-family: var(--font-body); font-weight: 400; font-size: .9rem; color: var(--muted); margin-top: 3px; }
+.cena-red dd {
+  margin: 0; flex: none;
+  font-family: var(--font-head); font-weight: 750; font-size: 1.5rem;
+  color: var(--accent); letter-spacing: -.02em;
+}
+.cena-red dd small { font-size: .62em; font-weight: 650; color: var(--muted); margin-left: 4px; }
+.cena-nota {
+  margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line);
+  font-size: .92rem; color: var(--muted);
+}
+
 /* ------------------------------ Responsive ------------------------------ */
 
 @media (max-width: 1040px) {
   .services { grid-template-columns: repeat(2, 1fr); }
   .service-feature { grid-column: span 2; grid-row: auto; }
   .service-card--wide { grid-column: auto; }
+  .service-card--novo { grid-column: span 2; }
+  .plise-cena { grid-template-columns: 1fr; }
+  .plise-poster { max-width: 480px; }
   .service-feature img { aspect-ratio: 21 / 9; }
   .why { grid-template-columns: 1fr; }
   .why-media img { aspect-ratio: 16 / 10; }
@@ -1070,6 +1149,9 @@ a.about-item:hover .about-more .ico { transform: translateX(4px); }
   .brand-text small { display: none; }
   .services { grid-template-columns: 1fr; }
   .service-feature { grid-column: auto; }
+  .service-card--novo { grid-column: auto; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .plise-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .cena-red dd { font-size: 1.3rem; }
   .service-feature-body { padding: 26px 24px; }
   .gallery { columns: 1; }
   /* Osam pilula na uskom ekranu — sitnije, da traka ne pojede pola ekrana. */
